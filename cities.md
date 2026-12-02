@@ -32,6 +32,7 @@ As a disclaimer, BitDevs NYC has no official associations with or oversight of t
 - [London](https://londonbitdevs.org/)
 - [Los Angeles](https://bitdevsla.org/)
 - [Louisville](https://loubitdevs.org/)
+- [Lugano](https://bitdevs.ch)
 - [Mauritius](https://bitdevsmauritius.org/)
 - [Melbourne](https://melb.bitdevs.com.au/)
 - [Mexico City](https://cdmxbitdevs.org)
