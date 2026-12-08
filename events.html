@@ -4,49 +4,14 @@ title: Meetings
 ---
 
 <div class="Home">
-  {% assign build_ts = site.time | date: "%s" | plus: 0 %}
-  {% assign cutoff_ts = build_ts | minus: 86400 %}
-  {% assign upcoming_count = 0 %}
-  {% for post in site.posts %}
-    {% if post.type == "socratic" %}
-      {% assign post_ts = post.date | date: "%s" | plus: 0 %}
-      {% if post_ts > cutoff_ts %}
-        {% assign upcoming_count = upcoming_count | plus: 1 %}
-      {% endif %}
-    {% endif %}
-  {% endfor %}
-
-  {% if upcoming_count > 0 %}
   <div class="Home-posts">
-    <h2 class="Home-posts-title">Próximos eventos</h2>
-    {% for post in site.posts reversed %}
-      {% if post.type == "socratic" %}
-        {% assign post_ts = post.date | date: "%s" | plus: 0 %}
-        {% if post_ts > cutoff_ts %}
-        <div class="Home-posts-post">
-          <span class="Home-posts-post-date">{{ post.date | date_to_string }}</span>
-          <span class="Home-posts-post-arrow">&raquo;</span>
-          <a class="Home-posts-post-title" href="{{ post.url }}">{{ post.title }}</a>
-        </div>
-        {% endif %}
-      {% endif %}
-    {% endfor %}
-  </div>
-  {% endif %}
-
-  <div class="Home-posts">
-    <h2 class="Home-posts-title">Seminários anteriores</h2>
+    <h2 class="Home-posts-title">Seminários Socráticos</h2>
     {% for post in site.posts %}
       {% if post.type == "socratic" %}
-        {% assign post_ts = post.date | date: "%s" | plus: 0 %}
-        {% if post_ts <= cutoff_ts %}
         <div class="Home-posts-post">
           <span class="Home-posts-post-date">{{ post.date | date_to_string }}</span>
           <span class="Home-posts-post-arrow">&raquo;</span>
           <a class="Home-posts-post-title" href="{{ post.url }}">{{ post.title }}</a>
         </div>
-        {% endif %}
       {% endif %}
     {% endfor %}
-  </div>
-</div>
